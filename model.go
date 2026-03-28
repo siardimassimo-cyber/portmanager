@@ -73,6 +73,8 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.KeyMsg:
 		if m.searchMode {
 			switch msg.String() {
+			case "q", "ctrl+c":
+				return m, tea.Quit
 			case "enter":
 				m.searchMode = false
 				m.cursor = 0
@@ -82,6 +84,9 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			case "backspace":
 				if len(m.searchQuery) > 0 {
 					m.searchQuery = m.searchQuery[:len(m.searchQuery)-1]
+					if len(m.searchQuery) == 0 {
+						m.searchMode = false
+					}
 					m.applyFilters()
 				}
 			default:
